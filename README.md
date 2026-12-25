@@ -1,5 +1,7 @@
 # Lamp shade workbench
 
+Live at **https://lampshade.huescript.com**
+
 A single web page for designing lamp shades: set the sizes, see the shade in 3D, and save the cutting patterns, drawings and CAD files.
 
 - Hard and soft shades: drum, empire, bell, pagoda, square, hexagon, oval, scalloped and pleated
@@ -25,6 +27,6 @@ Designs, your own parts and fabric photos are saved in the browser you use. They
 
 ## Put it online
 
-The site is set up for Cloudflare at lampshade.huescript.com:
+The live site is the Cloudflare Worker `lampshade-huescript-site` (`src/index.js`), which holds the files in `site/`. After a change:
 
     npx wrangler deploy

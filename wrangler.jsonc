@@ -1,7 +1,9 @@
 {
   // Cloudflare: serves the site folder at lampshade.huescript.com
-  "name": "lamp-shade",
+  "name": "lampshade-huescript-site",
+  "main": "src/index.js",
+  "workers_dev": false,
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./site" },
+  "rules": [{ "type": "Text", "globs": ["**/*.html", "**/*.json"], "fallthrough": false }],
   "routes": [{ "pattern": "lampshade.huescript.com", "custom_domain": true }]
 }
