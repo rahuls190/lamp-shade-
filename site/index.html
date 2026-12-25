@@ -2069,13 +2069,15 @@ rimLight.position.set(-1.2,.6,-1);scene.add(hemi,sun,rimLight,bulb,sun.target);
 /* soft studio reflections for the metal and glaze */
 const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;sun.shadow.bias=-.0005;
+/* light adds to the colour, but the canvas must record its see-through amount as usual, or faint light gets a hard edge */
+const GLOW={blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,blendDst:THREE.OneFactor,blendSrcAlpha:THREE.OneFactor,blendDstAlpha:THREE.OneMinusSrcAlphaFactor};
 /* floor: a cast shadow, a soft contact shadow and the pool of light */
 const disc2d=(stops)=>{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d"),g=x.createRadialGradient(128,128,0,128,128,128);stops.forEach(([o,col])=>g.addColorStop(o,col));x.fillStyle=g;x.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
 const flat=(mat,order)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),mat);m.rotation.x=-Math.PI/2;m.renderOrder=order;scene.add(m);return m};
 const ground=flat(new THREE.ShadowMaterial({opacity:.16}),1);ground.receiveShadow=true;
 const contact=flat(new THREE.MeshBasicMaterial({map:disc2d([[0,"rgba(20,14,8,.42)"],[.45,"rgba(20,14,8,.18)"],[1,"rgba(20,14,8,0)"]]),transparent:true,depthWrite:false}),2);
-const pool=flat(new THREE.MeshBasicMaterial({map:disc2d([[0,"rgba(255,196,110,.75)"],[.5,"rgba(255,170,80,.22)"],[1,"rgba(255,160,70,0)"]]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}),3);
-const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:disc2d([[0,"rgba(255,205,135,.3)"],[.35,"rgba(255,185,100,.16)"],[1,"rgba(255,170,80,0)"]]),transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending}));scene.add(halo);
+const pool=flat(new THREE.MeshBasicMaterial({map:disc2d([[0,"rgba(255,196,110,.75)"],[.5,"rgba(255,170,80,.22)"],[1,"rgba(255,160,70,0)"]]),transparent:true,depthWrite:false,...GLOW}),3);
+const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:disc2d([[0,"rgba(255,205,135,.3)"],[.35,"rgba(255,185,100,.16)"],[1,"rgba(255,170,80,0)"]]),transparent:true,depthWrite:false,depthTest:false,...GLOW}));scene.add(halo);
 /* woven fabric: thread heights drawn once per weave, used as a bump map */
 const WEAVE={linen:{tile:44,bump:1.1,rough:.92,sheen:.15,sheenR:.8},cotton:{tile:14,bump:.8,rough:.95,sheen:.1,sheenR:.9},silk:{tile:40,bump:.7,rough:.42,sheen:.8,sheenR:.3},velvet:{tile:12,bump:.5,rough:1,sheen:1,sheenR:.45}};
 const weaves={};
