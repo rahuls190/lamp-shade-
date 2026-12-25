@@ -336,8 +336,8 @@ td small{color:var(--soft);font-weight:400;font-size:13px}
   </details>
   <details class="group" id="secFinish"><summary><h3>Finish</h3><span class="now" id="nowFinish"></span></summary>
     <fieldset id="lidSet"><legend>Acrylic diffusers</legend>
-      <label class="check"><input type="checkbox" id="lidTop" checked>Top diffuser</label>
-      <label class="check"><input type="checkbox" id="lidBot" checked>Bottom diffuser</label>
+      <label class="check"><input type="checkbox" id="lidTop">Top diffuser</label>
+      <label class="check"><input type="checkbox" id="lidBot">Bottom diffuser</label>
       <p class="hint" id="lidHint"></p></fieldset>
     <fieldset id="tapeSet"><legend>Edge tape, top and bottom</legend>
       <label id="tapeOpt" class="check"><input type="checkbox" id="tape" checked>Add tape</label>
@@ -653,7 +653,7 @@ const store={get(){try{return plain(JSON.parse(localStorage.getItem("shade")||"{
 function design(){const o={mm:{}};Object.keys(mm).sort().forEach(k=>{if(Number.isFinite(mm[k]))o.mm[k]=mm[k]});
  Object.assign(o,{market:$("market").value,fit:$("fit").value,lamp:lampNow(),tape:$("tape").checked,build:build(),type:type()});
  ["spokes","metal","full","pstyle","lining","hMode","sec","prof","perSide","arms","hubHole"].forEach(i=>o[i]=$(i).value);
- ["lidTop","lidBot"].forEach(i=>{if(!$(i).checked)o[i]=false});o.scallop=$("scallop").checked;o.armDirs={...armDirs};
+ ["lidTop","lidBot"].forEach(i=>{if($(i).checked)o[i]=true});o.scallop=$("scallop").checked;o.armDirs={...armDirs};
  LOOK.forEach(i=>o[i]=$(i).value);
  if(Object.keys(ownParts).length)o.own=ownParts;if(fabId)o.fabric=fabId;if(fabId&&place?.id===fabId)o.place=place;return o}
 const LOOK=["colour","tapeColour","weave"];
@@ -666,7 +666,7 @@ function apply(d){blank();$("shapeNote").hidden=true;
  if(Object.hasOwn(FITS,String(d.market)))$("market").value=d.market;
  const set=(i,v)=>{const e=$(i);if(v&&(e.tagName!=="SELECT"||[...e.options].some(o=>o.value===String(v))))e.value=v};
  ["spokes","metal","full","pstyle","lining","hMode","sec","prof","perSide","hubHole"].forEach(i=>set(i,d[i]));
- ["lidTop","lidBot"].forEach(i=>$(i).checked=d[i]!==false);$("scallop").checked=!!d.scallop;$("tape").checked=d.tape!==false;
+ ["lidTop","lidBot"].forEach(i=>$(i).checked=d[i]===true);$("scallop").checked=!!d.scallop;$("tape").checked=d.tape!==false;
  if(+d.arms){$("arms").add(new Option(+d.arms));$("arms").value=+d.arms}
  for(const q in armDirs)if(["up","down"].includes(d.armDirs?.[q]))armDirs[q]=d.armDirs[q];
  tick("type",["drum","empire","pleated"].includes(d.type)?d.type:"empire");tick("lamp",["table","floor"].includes(d.lamp)?d.lamp:"pendant");
